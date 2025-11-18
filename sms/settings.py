@@ -42,9 +42,16 @@ INSTALLED_APPS = [
     'student',
     'teacher',
     'rest_framework_simplejwt',
-    'authentications'
+    'authentications',
+    
     
 ]
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework_simplejwt.authentication.JWTAuthentication'
+    ],
+}
+
 AUTH_USER_MODEL="authentications.CustomUser"
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',

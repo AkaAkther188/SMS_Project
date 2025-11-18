@@ -9,4 +9,4 @@ class Teacher(models.Model):
     designation=models.CharField(max_length=200, blank=True,null=True)
     course= models.ForeignKey(Course,on_delete=models.SET_NULL, blank=True, null=True)
     def __str__(self):
-        return self.user.email if self.user else "No User"
+        return self.user.user.email if self.user else "No User"

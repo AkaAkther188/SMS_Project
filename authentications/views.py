@@ -92,7 +92,7 @@ def login(request):
         user = serializer.validated_data
         refresh = RefreshToken.for_user(user)
         #Choose profile based on role
-        if user.role in ['user','admin']:
+        if user.role in ['admin','student','teacher']:
             try: 
                 profile=user.user_profile
                 print("profile found:", profile)
@@ -260,3 +260,4 @@ def change_password(request):
     user.save()
 
     return Response({'message': 'Password changed successfully.'}, status=status.HTTP_200_OK) 
+
