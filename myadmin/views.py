@@ -22,6 +22,29 @@ def course_list(request):
            return Response(serializer.data, status=201)
     return Response(serializer.errors, status=400)
     
+    
+@api_view(["GET","PUT","DELETE"])  
+@permission_classes([IsAuthenticated])
+def course_details(request, course_id):
+   try:  
+       course = Course.objects.get(id=course_id)
+   except Exception as e:
+      return Response({"error":"Course does not find"})
+   if request.method == "GET":
+      serializer = CourseSerializer(course)
+      return Response(serializer.data) 
+   if request.method == "PUT":
+      serializer = CourseSerializer(course, data=request.data)
+      if serializer.is_valid():
+         serializer.save()
+         return Response(serializer.data)
+      return Response(serializer.error, status=400)
+   if request.method == "DELETE":
+      course.delete()
+      return Response({"message": "Course Deleted Successfully"}, status=204)
+    
+    
+    
 @api_view(["GET", "POST"])
 #@permission_classes([IsAuthenticated])
 def subject_list(request):
@@ -35,3 +58,23 @@ def subject_list(request):
            serializer.save()
            return Response(serializer.data, status=201)
     return Response(serializer.errors, status=400)
+ 
+@api_view(["GET","PUT","DELETE"])  
+@permission_classes([IsAuthenticated])
+def subject_details(request, subject_id):
+   try:  
+       subject = Subject.objects.get(id=subject_id)
+   except Exception as e:
+      return Response({"error":"Subject does not find"})
+   if request.method == "GET":
+      serializer = SubjectSerializer(subject)
+      return Response(serializer.data) 
+   if request.method == "PUT":
+      serializer = SubjectSerializer(subject, data=request.data)
+      if serializer.is_valid():
+         serializer.save()
+         return Response(serializer.data)
+      return Response(serializer.errors, status=400)
+   if request.method == "DELETE":
+      subject.delete()
+      return Response({"message": "Subject Deleted Successfully"}, status=204)

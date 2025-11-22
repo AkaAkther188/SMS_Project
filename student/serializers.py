@@ -24,7 +24,8 @@ class StudentSerializer(serializers.ModelSerializer):
     course_id = serializers.PrimaryKeyRelatedField(
         source='course',
         queryset=Course.objects.all(),
-        write_only=True
+        write_only=True,
+        
     )
 
     class Meta:
@@ -68,3 +69,20 @@ class StudentSerializer(serializers.ModelSerializer):
         )
 
         return student
+    
+    
+    def update(self, instance, validated_data):
+        # Update related UserProfile fields
+        user_profile = instance.user
+
+        user_profile.first_name = validated_data.get('first_name', user_profile.first_name)
+        user_profile.last_name = validated_data.get('last_name', user_profile.last_name)
+        user_profile.phone_number = validated_data.get('phone_number', user_profile.phone_number)
+        user_profile.profile_picture = validated_data.get('profile_picture', user_profile.profile_picture)
+        user_profile.save()
+
+        # Update course if provided
+        instance.course = validated_data.get('course', instance.course)
+        instance.save()
+
+        return instance

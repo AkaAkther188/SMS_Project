@@ -34,11 +34,24 @@ def send_otp_email(email, otp):
     msg = EmailMultiAlternatives(
         subject='Your OTP Code',
         body=f'Your OTP is {otp}',
-        from_email='Alomacitypulse <alamocitypulse@alamocitypulse.com>',
+        from_email='Betopia<akaakther188@gmail.com>',
         to=[email]
     )
     msg.attach_alternative(html_content, "text/html")
     msg.send(fail_silently=False)
+
+
+def send_mail(email, password):
+    html_content = render_to_string('teacher_authentication_template.html', {'password': password, 'email': email})
+    msg = EmailMultiAlternatives(
+        subject='Your Credentials',
+        body=f'Your password is {password}',
+        from_email='Betopia<akaakther188@gmail.com>',
+        to=[email]
+    )
+    msg.attach_alternative(html_content, "text/html")
+    msg.send(fail_silently=False)
+
 
 @api_view(['POST'])
 @permission_classes([AllowAny])

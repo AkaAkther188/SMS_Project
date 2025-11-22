@@ -9,19 +9,13 @@ from django.contrib.auth.models import User
 User = get_user_model()
 
 class CustomUserSerializer(serializers.ModelSerializer):
-    user_profile = serializers.SerializerMethodField()
+  
 
     class Meta:
         model = User
         fields = ['id', 'email', 'role']
         read_only_fields = ['id', 'is_active', 'is_staff', 'is_superuser']
 
-    def get_user_profile(self, obj):
-        try:
-            profile = obj.user_profile
-            return UserGetProfileSerializer(profile).data
-        except UserProfile.DoesNotExist:
-            return None
 
 class CustomUserCreateSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True)
@@ -57,6 +51,7 @@ class CustomUserCreateSerializer(serializers.ModelSerializer):
         # 5️⃣ Return created user
         return user
 
+    
 
 class OTPSerializer(serializers.ModelSerializer):
     class Meta:
@@ -72,21 +67,22 @@ class UserProfileSerializer(serializers.ModelSerializer):
         read_only_fields = ['id', 'joined_data']
     
 class UserGetProfileSerializer(serializers.ModelSerializer):
+    user = CustomUserSerializer(read_only=True)
     class Meta:
         model= UserProfile
         fields= ['id', 'user', 'first_name','last_name','profile_picture','phone_number','joined_data']
         read_only_fields = ['id', 'joined_data']
    
 class Loginserializer(serializers.Serializer):
-   email = serializers.EmailField()
-   password = serializers.CharField(write_only=True)
+    email = serializers.EmailField()
+    password = serializers.CharField(write_only=True)
     
-   def validate(self, data):
+    def validate(self, data):
         email = data.get('email')
         password = data.get('password')
-      
 
-        user = authenticate(email=email, password=password)
+        
+        user = authenticate(username=email, password=password)
         if not user or not user.is_active:
             raise serializers.ValidationError("Invalid credentials")
         return user

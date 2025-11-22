@@ -33,3 +33,26 @@ def student_list(request):
            }
            return Response(context, status=201)
     return Response(serializer.errors, status=400)
+
+@api_view(["GET", "PUT", "DELETE"])
+@permission_classes([IsAuthenticated])
+def student_details(request, student_id):
+    try:
+        student = Student.objects.get(id=student_id)
+    except Student.DoesNotExist:
+        return Response({"error": "Student not found"}, status=404)
+
+    if request.method == "GET":
+        serializer = StudentSerializer(student)
+        return Response(serializer.data)
+
+    if request.method == "PUT":
+        serializer = StudentSerializer(student, data=request.data, partial=True)
+        if serializer.is_valid(raise_exception=True):
+            serializer.save()
+            return Response(serializer.data)
+        return Response(serializer.errors, status=400)
+
+    if request.method == "DELETE":
+        student.delete()
+        return Response({"message": "Student Deleted Successfully"}, status=204)
