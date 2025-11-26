@@ -44,6 +44,8 @@ INSTALLED_APPS = [
     'teacher',
     'rest_framework_simplejwt',
     'authentications',
+    'channels',
+    'chat'
     
     
 ]
@@ -89,7 +91,8 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'sms.wsgi.application'
+#WSGI_APPLICATION = 'sms.wsgi.application'
+ASGI_APPLICATION = 'sms.asgi.application'
 
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
